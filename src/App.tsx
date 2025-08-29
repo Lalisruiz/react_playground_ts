@@ -1,7 +1,13 @@
 
+
 import Header from './components/Header';
 import Footer from './components/Footer';
 import { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, NavLink } from 'react-router-dom';
+import Tarefa from './pages/tarefa/Tarefa';
+import Contador from './pages/contador/Contador';
+import Card from './pages/card/Card';
+import Login from './pages/login/Login';
 
 function App() {
   const [dark, setDark] = useState(false);
@@ -28,10 +34,10 @@ function App() {
           {dark ? '🌙 Tema Escuro' : '☀️ Tema Claro'}
         </button>
         <nav style={navStyle}>
-          <Link to="/" style={({ isActive }) => linkStyle(isActive ?? false)}>Login</Link>
-          <Link to="/contador" style={({ isActive }) => linkStyle(isActive ?? false)}>Contador</Link>
-          <Link to="/card" style={({ isActive }) => linkStyle(isActive ?? false)}>Card</Link>
-          <Link to="/tarefa" style={({ isActive }) => linkStyle(isActive ?? false)}>Tarefa</Link>
+          <NavLink to="/" style={({ isActive }: { isActive: boolean }) => linkStyle(isActive ?? false)}>Login</NavLink>
+          <NavLink to="/contador" style={({ isActive }: { isActive: boolean }) => linkStyle(isActive ?? false)}>Contador</NavLink>
+          <NavLink to="/card" style={({ isActive }: { isActive: boolean }) => linkStyle(isActive ?? false)}>Card</NavLink>
+          <NavLink to="/tarefa" style={({ isActive }: { isActive: boolean }) => linkStyle(isActive ?? false)}>Tarefa</NavLink>
         </nav>
         <Routes>
           <Route path="/" element={<Login />} />
